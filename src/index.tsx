@@ -3,7 +3,7 @@ import i18n from './i18n/config';
 import '@fontsource/cherry-swash/400.css';
 import '@fontsource/cherry-swash/700.css';
 import { createRoot } from "react-dom/client";
-import { createBrowserRouter, RouterProvider, useNavigate, useSearchParams } from "react-router-dom";
+import { createBrowserRouter, Navigate, RouterProvider, useLocation, useNavigate } from "react-router-dom";
 import { ReactNode, Suspense, lazy, useEffect } from 'react';
 
 // Route-level code splitting: each page's own chunk (and whatever it alone
@@ -20,15 +20,9 @@ function LazyPage({ children }: { children: ReactNode }) {
   return <Suspense fallback={null}>{children}</Suspense>;
 }
 
-function Redirect({ to }: { to: string }) {
-  const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    navigate(`${to}?${searchParams.toString()}`);
-  }, []);
-
-  return null;
+function LegacyPairingRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: '/pairing/', search, hash }} replace />;
 }
 
 // One URL per language (rather than one URL with a runtime toggle) so each
@@ -79,7 +73,7 @@ const router = createBrowserRouter([{
   element: <LazyPage><Pairing /></LazyPage>,
 }, {
   path: "/pairing.html",
-  element: <Redirect to="/pairing" />
+  element: <LegacyPairingRedirect />
 }], {
   basename: import.meta.env.BASE_URL,
 });

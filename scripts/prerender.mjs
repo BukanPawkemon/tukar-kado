@@ -5,8 +5,8 @@
 // HTML a crawler or link-preview bot fetches, instead of only appearing
 // after JS runs. Also generates sitemap.xml.
 //
-// /pairing is deliberately not prerendered here — it's unique per person,
-// has nothing worth indexing, and is already excluded via robots.txt.
+// Pairing routes get the app shell. The browser renders the assignment
+// after reading its URL fragment.
 
 import http from "node:http";
 import fs from "node:fs";
@@ -53,9 +53,7 @@ function serveDist(req, res) {
     filePath = path.join(filePath, "index.html");
   }
   if (!fs.existsSync(filePath)) {
-    // SPA fallback — mirrors the dist/index.html -> 404.html trick GitHub
-    // Pages uses in production for any route this script hasn't rendered
-    // a real file for yet (which, mid-prerender, is every target route).
+    // Serve the app shell for routes that have yet to be prerendered.
     filePath = path.join(distDir, "index.html");
   }
 
@@ -75,6 +73,13 @@ async function main() {
   if (!fs.existsSync(distDir)) {
     throw new Error(`dist/ not found at ${distDir} — run the build before prerendering.`);
   }
+
+  const appShell = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
+  const pairingShell = appShell.replace("</head>", '  <meta name="robots" content="noindex" />\n  </head>');
+  const pairingDir = path.join(distDir, "pairing");
+  fs.mkdirSync(pairingDir, { recursive: true });
+  fs.writeFileSync(path.join(pairingDir, "index.html"), pairingShell);
+  fs.writeFileSync(path.join(distDir, "pairing.html"), pairingShell);
 
   const server = http.createServer(serveDist);
   await new Promise(resolve => server.listen(0, resolve));
