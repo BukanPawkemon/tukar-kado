@@ -7,7 +7,7 @@ Nggak perlu daftar, nggak perlu email, nggak perlu akun. Data peserta kamu
 tetap di browser sendiri, dan hasil undiannya dikirim lewat link
 terenkripsi, bukan lewat kami.
 
-![Halaman utama Tukar Kado](docs/screenshots/home-id.png)
+![Halaman utama Tukar Kado dengan tab Form dan Teks untuk menambah peserta](docs/screenshots/home-id.png)
 
 ## Kenapa beda dari yang lain
 
@@ -16,10 +16,9 @@ orang, atau nyimpen datanya di server mereka. Tukar Kado nggak gitu:
 
 - **Nggak ada backend.** Semuanya jalan di browser kamu doang, nggak ada
   server yang tahu siapa dapat siapa.
-- **Tiap link punya kunci enkripsi sendiri.** Begitu kamu klik "Hasilkan
-  Pasangan", tiap peserta dapat kunci acak buat acara itu. Hasil
-  pasangannya langsung dienkripsi ke dalam link, bukan disimpan di tempat
-  lain.
+- **Hasil undian dienkripsi.** Saat kamu klik **Undi Nama & Buat Link**,
+  aplikasi membuat kunci acak untuk putaran itu dan mengenkripsi hasil
+  tiap peserta langsung di link pribadinya.
 - **Aman dibagikan lewat chat.** Data pasangan nyempil di fragment URL
   (`#...`) yang emang nggak pernah dikirim ke server, termasuk pas
   WhatsApp atau Telegram nampilin pratinjau link.
@@ -29,8 +28,8 @@ orang, atau nyimpen datanya di server mereka. Tukar Kado nggak gitu:
 
 ## Fitur
 
-- Tambah peserta manual, lewat format teks singkat, atau tinggal upload
-  CSV/Excel (kolom otomatis kedeteksi, header Indonesia atau Inggris)
+- Tambah peserta lewat tab **Form** atau **Teks**. Di tab **Form**, kamu
+  juga bisa impor CSV/Excel atau unduh template Excel sesuai bahasa aplikasi.
 - Atur aturan pasangan: paksa dapat orang tertentu, larang dapat orang
   tertentu, atau kelompokkan (misal satu keluarga) biar otomatis nggak
   saling dapat. Semua dihitung pakai algoritma matching yang presisi,
