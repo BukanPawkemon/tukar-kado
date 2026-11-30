@@ -27,6 +27,7 @@ export const en = {
     line: 'Line {{number}}',
   },
   home: {
+    guideLink: 'Secret Santa guide and FAQ',
     vanity:
       'Based on <a href="https://github.com/arcanis/secretsanta" target="_blank" rel="noopener noreferrer" class="underline hover:text-gray-600">Secret Santa</a> by Maël Nison',
     viewSource: 'View source',
@@ -217,9 +218,10 @@ export const en = {
       "This phone number was stored as a number in the spreadsheet — double check a leading zero wasn't lost",
   },
   seo: {
-    homeTitle: 'Secret Santa Generator | No Sign-Up, Nothing Stored',
+    homeTitle: 'Free Secret Santa Generator | No Sign-Up',
     homeDescription:
-      'Draw Secret Santa names and send everyone a private link. No registration, no email, and the names you enter never leave your browser. Free.',
+      'Draw Secret Santa names for free, with no sign-up. Import participants from Excel, set exclusions, and send everyone a private assignment link.',
+    socialImageAlt: 'Secret Santa Generator card with an illustration of cats and presents, captioned Draw names and share private links.',
     guideTitle: 'How to Run a Secret Santa Online, Step by Step',
     guideDescription:
       'Set up a Secret Santa in a couple of minutes: add names, set exclusions, import from a spreadsheet, and share private links via WhatsApp.',

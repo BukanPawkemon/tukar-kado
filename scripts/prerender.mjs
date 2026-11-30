@@ -116,14 +116,15 @@ async function main() {
     server.close();
   }
 
-  const today = new Date().toISOString().slice(0, 10);
+  // Give visitors and crawlers the Indonesian landing content at the shared
+  // root URL. Its canonical points to /id/ and the app still picks a locale.
+  fs.copyFileSync(path.join(distDir, "id/index.html"), path.join(distDir, "index.html"));
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...ROUTES.map(r => [
       "  <url>",
       `    <loc>${SITE_URL}${r.canonicalPath}</loc>`,
-      `    <lastmod>${today}</lastmod>`,
       "  </url>",
     ].join("\n")),
     "</urlset>",

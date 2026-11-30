@@ -12,8 +12,16 @@ Only in your own browser's local storage, on your own device. It's never sent to
 
 ## Can someone else see who I'm assigned to give a gift to?
 
-No. Each participant's assignment is encrypted individually and only readable from their own unique link. Even the organizer can't tell who has whom just by looking at the list of links.
+Anyone who opens your private link can see your assignment, so keep the link to yourself. Organizers can share each link by name without opening it.
 
 ## Is it really free?
 
 Yes, completely free, with no limits on the number of participants or exchanges.
+
+## Can I use a participant list from Excel or CSV?
+
+Yes. Open the **Form** tab and choose an Excel (.xlsx) or CSV file. Put the column headers on the first row and enter one participant per row. Only the **Name** column is required. The downloadable Excel template includes sample participants and a **How to Use** tab.
+
+## How do I keep couples or family members from drawing each other?
+
+Give them the same group name. For a rule between two specific people, open the settings for the giver and choose **Prevent a Pairing**. If one group makes up more than half the participant list, there aren't enough people outside that group to complete the draw.

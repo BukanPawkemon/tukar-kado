@@ -26,7 +26,7 @@ export function Guide() {
       { lang: 'id', path: '/id/panduan/' },
       { lang: 'en', path: '/en/guide/' },
     ],
-    ogImagePath: `/og/${lang}.png`,
+    socialImageAlt: t('seo.socialImageAlt'),
   });
 
   const guide = loadGuide(lang);

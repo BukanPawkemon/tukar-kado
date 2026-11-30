@@ -15,7 +15,7 @@
 
 - Free, no account or sign-up required, no email collected.
 - Runs entirely client-side: participants, rules, and generated pairings are stored only in the organizer's own browser (localStorage), never on a server.
-- Each recipient reveal link is individually encrypted (AES-GCM) so only that one giver's assignment is readable from it — not even the organizer can tell who got whom just by looking at the list of links.
+- Each reveal link contains one assignment encrypted with AES-GCM. Anyone who opens that link can view that assignment, so send it only to the intended recipient.
 - Supports gift hints, addresses, phone numbers (WhatsApp send), wishlist links, group exclusions (e.g. couples/families never drawing each other), budget ranges, and event deadlines.
 - Open source, MIT-licensed, forked from and credits Maël Nison's original Secret Santa project.
 

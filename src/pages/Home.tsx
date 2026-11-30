@@ -15,6 +15,7 @@ import { PostCard } from '../components/PostCard'
 import { Confetti } from '../components/Confetti'
 import { Fireworks } from '../components/Fireworks'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { PageTransition } from '../components/PageTransition'
 import { Code, Rows } from '@phosphor-icons/react'
 import { Settings } from '../components/Settings'
@@ -47,7 +48,7 @@ export function Home() {
       { lang: 'id', path: '/id/' },
       { lang: 'en', path: '/en/' },
     ],
-    ogImagePath: `/og/${lang}.png`,
+    socialImageAlt: t('seo.socialImageAlt'),
   })
 
   const softwareAppJsonLd = {
@@ -57,7 +58,9 @@ export function Home() {
     // literal translation of the Indonesian name "Tukar Kado".
     name: lang === 'en' ? 'Secret Santa' : 'Tukar Kado',
     applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any (web browser)',
+    operatingSystem: 'Web browser',
+    url: `${SITE_URL}/${lang}/`,
+    inLanguage: lang,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     description: t('seo.homeDescription'),
   }
@@ -248,6 +251,12 @@ export function Home() {
   // instead of always adding its own height below a full 100vh floor.
   const footer = (
     <div className="text-center text-gray-400 text-sm py-4 space-y-1">
+      <Link
+        to={lang === 'id' ? '/id/panduan/' : '/en/guide/'}
+        className="text-gray-600 underline hover:text-gray-900"
+      >
+        {t('home.guideLink')}
+      </Link>
       <div className="space-x-3">
         <a
           href={REPO_URL}

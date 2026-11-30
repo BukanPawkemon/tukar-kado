@@ -27,6 +27,7 @@ export const id = {
     line: 'Baris {{number}}',
   },
   home: {
+    guideLink: 'Panduan dan FAQ Tukar Kado',
     vanity:
       'Berbasis <a href="https://github.com/arcanis/secretsanta" target="_blank" rel="noopener noreferrer" class="underline hover:text-gray-600">Secret Santa</a> oleh Maël Nison',
     viewSource: 'Lihat kode sumber',
@@ -220,7 +221,8 @@ export const id = {
   seo: {
     homeTitle: 'Tukar Kado Online | Acak Nama Gratis, Tanpa Akun',
     homeDescription:
-      'Acak nama tukar kado rahasia untuk kantor, keluarga, atau teman. Tinggal masukkan nama, bagikan linknya. Gratis, tanpa daftar akun, dan datanya tidak diupload ke server.',
+      'Undi nama tukar kado gratis tanpa akun. Tambah peserta dari Excel, atur siapa yang boleh saling memberi kado, dan bagikan hasil lewat link pribadi.',
+    socialImageAlt: 'Kartu Tukar Kado Online dengan ilustrasi kucing dan hadiah, bertuliskan Undi nama, lalu bagikan link pribadi.',
     guideTitle: 'Cara Membuat Tukar Kado Online | Panduan Lengkap',
     guideDescription:
       'Cara bikin tukar kado online. Tambah peserta dari daftar atau file Excel, undi nama, lalu bagikan link lewat WhatsApp.',

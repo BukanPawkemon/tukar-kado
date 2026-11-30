@@ -9,8 +9,8 @@ export interface DocumentMetaOptions {
   lang: "id" | "en";
   /** Other locales this same page exists in, for hreflang alternates. */
   alternates?: { lang: string; path: string }[];
-  /** Path relative to SITE_URL for the Open Graph/Twitter image. */
-  ogImagePath?: string;
+  /** Localized alternative text for the public site's social card. */
+  socialImageAlt?: string;
   noindex?: boolean;
 }
 
@@ -49,10 +49,15 @@ export function useDocumentMeta(opts: DocumentMetaOptions) {
     upsertHeadTag("meta", { name: "twitter:title" }, "content", opts.title);
     upsertHeadTag("meta", { name: "twitter:description" }, "content", opts.description);
 
-    if (opts.ogImagePath) {
-      const imageUrl = `${SITE_URL}${opts.ogImagePath}`;
+    if (opts.socialImageAlt) {
+      const imageUrl = `${SITE_URL}/og/${opts.lang}.png?v=2`;
       upsertHeadTag("meta", { property: "og:image" }, "content", imageUrl);
+      upsertHeadTag("meta", { property: "og:image:type" }, "content", "image/png");
+      upsertHeadTag("meta", { property: "og:image:width" }, "content", "1200");
+      upsertHeadTag("meta", { property: "og:image:height" }, "content", "630");
+      upsertHeadTag("meta", { property: "og:image:alt" }, "content", opts.socialImageAlt);
       upsertHeadTag("meta", { name: "twitter:image" }, "content", imageUrl);
+      upsertHeadTag("meta", { name: "twitter:image:alt" }, "content", opts.socialImageAlt);
       upsertHeadTag("meta", { name: "twitter:card" }, "content", "summary_large_image");
     }
 
@@ -66,7 +71,7 @@ export function useDocumentMeta(opts: DocumentMetaOptions) {
       upsertHeadTag("link", { rel: "alternate", hreflang: "x-default" }, "href", `${SITE_URL}${defaultPath}`);
     }
 
-    upsertHeadTag("meta", { name: "robots" }, "content", opts.noindex ? "noindex, nofollow" : "index, follow");
+    upsertHeadTag("meta", { name: "robots" }, "content", opts.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [opts.title, opts.description, opts.path, opts.lang, opts.ogImagePath, opts.noindex, JSON.stringify(opts.alternates)]);
+  }, [opts.title, opts.description, opts.path, opts.lang, opts.socialImageAlt, opts.noindex, JSON.stringify(opts.alternates)]);
 }

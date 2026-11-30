@@ -17,3 +17,11 @@ Siapa pun yang membuka link pribadimu bisa melihat siapa yang perlu kamu beri ka
 ## Tukar Kado gratis?
 
 Ya, kamu bisa bikin acara dan undi nama secara gratis.
+
+## Bisa pakai daftar peserta dari Excel atau CSV?
+
+Bisa. Buka tab **Form** untuk memilih file Excel (.xlsx) atau CSV. Isi satu peserta per baris dengan judul kolom di baris pertama. Cuma kolom **Nama** yang wajib. Template Excel yang bisa diunduh dari aplikasi berisi contoh dan tab **Cara Isi**.
+
+## Gimana supaya pasangan atau anggota keluarga tidak saling memberi kado?
+
+Beri mereka nama grup yang sama. Kalau aturannya hanya untuk orang tertentu, buka pengaturan peserta lewat ikon roda gigi dan pilih **Jangan beri kado ke…**. Kalau lebih dari separuh peserta ada di satu grup, undian tidak bisa selesai karena peserta di luar grup tidak cukup.
