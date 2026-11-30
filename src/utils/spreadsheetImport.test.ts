@@ -32,6 +32,8 @@ describe('matchColumnToField / guessColumnMapping', () => {
     expect(matchColumnToField('Gift Hint')).toBe('hint');
     expect(matchColumnToField('Grup')).toBe('groupId');
     expect(matchColumnToField('Group')).toBe('groupId');
+    expect(matchColumnToField('Avoid Same Group')).toBe('groupId');
+    expect(matchColumnToField('Hindari Sesama Grup')).toBe('groupId');
     expect(matchColumnToField('Catatan')).toBe('notes');
     expect(matchColumnToField('Notes')).toBe('notes');
   });

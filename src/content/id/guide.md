@@ -1,23 +1,25 @@
 # Cara Bikin Tukar Kado Online
 
-Tukar Kado adalah web gratis untuk bikin undian tukar kado online, tanpa daftar, tanpa email, tanpa akun. Hasil undian siapa-dapat-siapa tetap rahasia: datanya dienkripsi langsung di dalam link yang kamu bagikan, dan semuanya berjalan di browser tanpa ada yang dikirim ke server mana pun. Begini cara bikinnya, cuma butuh beberapa menit.
+Mau bikin tukar kado bareng teman, keluarga, atau tim kantor? Masukkan nama peserta, undi, lalu bagikan link pribadi ke tiap orang. Kamu bisa mulai tanpa akun atau email.
 
-## 1. Tambahkan peserta
+## 1. Tambah peserta
 
-Buka halaman utama dan ketik nama setiap peserta. Tekan Enter setelah tiap nama untuk lanjut menambah yang berikutnya. Kalau sudah punya daftar di spreadsheet, pakai "Unggah CSV atau Excel" saja. Bisa daftar nama polos atau sheet lengkap dengan alamat, nomor HP, dan petunjuk hadiah.
+Ketik nama peserta, lalu tekan Enter untuk menambah nama berikutnya. Kalau sudah punya daftar, pilih **Pilih File Excel atau CSV**. File boleh berisi nama saja, atau sekalian alamat, nomor WhatsApp, dan bocoran kado.
 
-## 2. Atur aturan pasangan (opsional)
+## 2. Isi detail kalau perlu
 
-Klik ikon gerigi di sebelah nama untuk menambahkan petunjuk hadiah, alamat, nomor HP, atau link wishlist, atau untuk mengatur aturan pasangan: paksa pasangan tertentu, atau hindari pasangan tertentu. Kalau ada pasangan suami-istri atau saudara dalam satu undian, kasih mereka nama "Grup" yang sama, otomatis tidak akan saling dapat, tanpa perlu klik satu-satu aturan pengecualian.
+Klik ikon roda gigi di sebelah nama untuk menambahkan bocoran kado, alamat, nomor WhatsApp, atau link wishlist. Di sana kamu juga bisa menentukan siapa yang wajib atau tidak boleh diberi kado oleh peserta itu. Kalau ada beberapa orang yang tidak boleh saling memberi kado, beri mereka nama grup yang sama, misalnya Keluarga Budi.
 
-## 3. Hasilkan pasangan
+Kalau ingin menambahkan tanggal, budget, tema, atau pesan untuk semua peserta, buka **Pengaturan (opsional)**. Kamu juga bisa langsung undi.
 
-Klik "Hasilkan Pasangan." Tukar Kado langsung mencari kombinasi pasangan yang valid dan memenuhi semua aturan yang kamu atur. Kalau aturannya bikin kombinasi valid jadi mustahil (misalnya dua orang sama-sama dipaksa memberi ke orang yang sama), kamu akan dapat penjelasan spesifik aturan mana yang bermasalah, bukan cuma pesan error umum.
+## 3. Undi nama
 
-## 4. Bagikan link, secara rahasia
+Klik **Undi Nama & Buat Link**. Tukar Kado akan mencari hasil undian yang sesuai dengan aturanmu. Kalau ada aturan yang bentrok, cek pesannya, sesuaikan aturan, lalu coba undi lagi.
 
-Setiap peserta dapat link rahasia masing-masing. Kalau sudah isi nomor HP, tinggal tap "Kirim via WhatsApp" untuk kirim langsung ke tiap orang. Kalau tidak, salin link-nya dan kirim lewat cara apa saja: chat, email, atau slip cetak dengan kode QR untuk dipindai. Setiap link cuma menampilkan pasangan orang itu saja; orang lain tidak bisa melihatnya, dan sebaiknya kamu juga tidak membuka link milikmu sendiri kalau tidak mau kejutannya hilang.
+## 4. Bagikan link ke tiap peserta
 
-## 5. Hari pembukaan
+Buka **Link Peserta** dan kirim tiap link ke orang yang namanya tertera. Kalau nomor WhatsApp sudah diisi, pilih **Kirim lewat WhatsApp**. Kamu juga bisa salin link, tampilkan kode QR, atau pilih **Cetak Kartu Undian** untuk dibagikan langsung. Supaya tetap jadi kejutan, langsung salin dan kirim linknya tanpa dibuka dulu.
 
-Saat peserta membuka link-nya, mereka akan lihat penjelasan singkat dulu, lalu tombol buka hadiah: nama pasangannya baru muncul setelah mereka sendiri yang memilih untuk membukanya. Kalau kamu mengisi anggaran, tanggal, atau instruksi tambahan, itu semua juga akan muncul di sana.
+## 5. Lihat hasil undian
+
+Saat membuka link, peserta bisa mengetuk tombol untuk melihat siapa yang perlu mereka beri kado. Bocoran kado dan info acara juga muncul kalau sudah kamu isi.

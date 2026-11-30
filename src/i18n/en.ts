@@ -34,13 +34,15 @@ export const en = {
     changelog: 'Changelog',
     sponsor: 'Support on Trakteer',
     title: 'Secret Santa',
-    explanation: [
-      "No account or email needed. Your participant list stays in this browser, and each link travels straight to the person it's for, encrypted, not through us.",
-      "Add participants one by one, or import an Excel file. If certain people shouldn't be matched, like couples or family, set that up in the rules.",
-      "Click one button to draw. Each participant gets their own link showing only who they're buying for, along with any gift hints and event details you added.",
-      'Send links over WhatsApp with one tap, a QR code for an in-person exchange, or printed slips.',
-      'Free and open source, running entirely in your browser.',
+    intro:
+      'Planning a gift exchange? Draw names and give everyone a private link that shows who they’re buying a gift for.',
+    steps: [
+      '<strong>Add your group.</strong> Enter names one by one or import an Excel file. You can set rules to keep couples or family members from drawing each other.',
+      '<strong>Draw names.</strong> With one click, everyone gets a unique link with their match and any gift hints or event details you added.',
+      '<strong>Share the links.</strong> Copy a link, send it over WhatsApp, show a QR code, or hand out printed slips.',
     ],
+    privacy:
+      'It’s free and open source. Your participant list stays in your browser, and you don’t need an account or email address.',
   },
   pairing: {
     title: 'Your Secret Santa Assignment',
@@ -69,7 +71,7 @@ export const en = {
     clearAllConfirm: "Remove everyone? This can't be undone.",
     uploadSpreadsheet: 'Upload Excel',
     downloadXlsxTemplate: 'Download Excel template',
-    generatePairs: 'Draw Names',
+    generatePairs: 'Draw Names & Create Links',
     enterName: 'Type a name, press Enter',
     editRules: 'Edit rules',
     removeParticipant: 'Remove participant',
@@ -110,7 +112,7 @@ export const en = {
     notesPlaceholder: 'Additional notes (optional)',
     wishlistLabel: 'Wishlist Link',
     wishlistPlaceholder: 'Wishlist URL (optional)',
-    groupLabel: 'Group',
+    groupLabel: 'Avoid Same Group',
     groupPlaceholder:
       'e.g. "Smith Family". People in the same group won\'t be matched with each other.',
     addMustRule: 'Force a Pairing',
@@ -151,7 +153,9 @@ export const en = {
     printSlipFallback: "Can't scan? Visit:",
   },
   settings: {
-    title: 'Settings',
+    title: 'Settings (optional)',
+    optionalHelp:
+      'You can draw names without filling this in. Use these settings to share the event name, date, gift deadline, budget, or a note with participants. You can also choose a theme for their pages.',
     eventName: 'Event Name',
     eventNamePlaceholder: 'e.g. Office Gift Exchange 2026',
     eventDate: 'Event Date',
@@ -184,7 +188,11 @@ export const en = {
     errorReadingFile:
       "Couldn't read that file. Make sure it's .xlsx or .csv and has a header row at the top.",
     errorEmptyFile: "This file doesn't have any rows.",
-    mappingTitle: 'Match Up the Columns',
+    mappingTitle: 'Edit column mapping',
+    selectNameColumn: 'Choose which column contains participant names to continue.',
+    templateHelpTitle: 'How to fill in the template',
+    templateRequired: 'Enter one participant per row on the first sheet. Only Name is required.',
+    templateGroup: 'In the optional Group column, enter the exact same label (such as Smith Family) for people who should never draw each other. Add individual Must Draw and Must Not Draw rules in the app after importing.',
     blankHeader: '(blank)',
     fieldIgnore: "Don't import",
     fieldName: 'Name',
@@ -193,11 +201,11 @@ export const en = {
     fieldHint: 'Gift Hint',
     fieldNotes: 'Notes',
     fieldWishlistUrl: 'Wishlist URL',
-    fieldGroupId: 'Group',
+    fieldGroupId: 'Avoid Same Group',
     previewTitle: 'Check Before Importing',
     rowNumber: 'Row {{number}}',
-    morePreviewRows:
-      "and {{count}} more row(s) not shown here — they'll still be imported",
+    previewGroup: 'Avoid same group · {{group}}',
+    morePreviewRows: 'Show {{count}} more',
     largeFileWarning:
       "That's {{count}} rows — generating pairings for a group this size may take a moment.",
     summary:

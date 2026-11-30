@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next'
 import { ParticipantRow } from './ParticipantRow'
 import { ImportWizard } from './ImportWizard'
 import { produce } from 'immer'
-import xlsxTemplateUrl from '../../static/tukar-kado-template.xlsx?url'
+import englishTemplateUrl from '../../static/secret-santa-template.xlsx?url'
+import indonesianTemplateUrl from '../../static/tukar-kado-template.xlsx?url'
 
 // Hidden for now to keep the empty state simpler — flip back on rather than
 // deleting the feature (handler, i18n strings, and exampleParticipants.ts
@@ -31,7 +32,8 @@ export function ParticipantsList({
   hasGeneratedPairs,
   onParticipantRemoved,
 }: ParticipantsListProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const useEnglishTemplate = i18n.resolvedLanguage === 'en'
   const [nextParticipantId, setNextParticipantId] = useState(() => crypto.randomUUID())
   const [importFile, setImportFile] = useState<File | null>(null)
 
@@ -126,13 +128,18 @@ export function ParticipantsList({
         </label>
 
         <a
-          href={xlsxTemplateUrl}
-          download="tukar-kado-template.xlsx"
+          href={useEnglishTemplate ? englishTemplateUrl : indonesianTemplateUrl}
+          download={useEnglishTemplate ? 'secret-santa-template.xlsx' : 'tukar-kado-template.xlsx'}
           className="flex items-center justify-center gap-1.5 px-2 py-1.5 text-xs text-gray-600 hover:text-gray-900 hover:underline"
         >
           <FileXls size={16} />
           {t('participants.downloadXlsxTemplate')}
         </a>
+        <details className="rounded border border-gray-200 px-3 py-2 text-sm text-gray-700">
+          <summary className="cursor-pointer">{t('import.templateHelpTitle')}</summary>
+          <p className="mt-2">{t('import.templateRequired')}</p>
+          <p className="mt-2">{t('import.templateGroup')}</p>
+        </details>
       </div>
 
       {importFile && (

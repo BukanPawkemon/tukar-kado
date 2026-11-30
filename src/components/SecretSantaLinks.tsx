@@ -17,6 +17,7 @@ interface SecretSantaLinksProps {
 }
 
 const SENT_TRACKING_STORAGE_KEY = "secretSantaSentTracking";
+const actionButtonClass = "flex min-h-11 min-w-0 flex-[1_1_9rem] items-center justify-center gap-2 rounded px-2 py-2 text-center text-sm [overflow-wrap:anywhere] [&_svg]:shrink-0";
 
 function loadSentTracking(): Record<string, boolean> {
   try {
@@ -148,25 +149,25 @@ export function SecretSantaLinks({
         <p>{t("links.selfSpoilWarning")}</p>
       </div>
 
-      <div className="p-4 bg-gray-50 rounded-lg print:hidden">
-        <div className="flex flex-wrap gap-2 items-center mb-4">
-          <p className="text-gray-600 text-balance flex-1 min-w-[200px]">{t("links.shareInstructions")}</p>
+      <div className="p-3 sm:p-4 bg-gray-50 rounded-lg print:hidden">
+        <p className="mb-2 text-gray-600">{t("links.shareInstructions")}</p>
+        <div className="mb-4 flex flex-wrap gap-2">
           <button
             onClick={handleExportCSV}
-            className="p-2 bg-green-700 text-white rounded hover:bg-green-800 flex flex-none items-center gap-2"
+            className={`${actionButtonClass} bg-green-700 text-white hover:bg-green-800`}
           >
             <DownloadSimple size={20} weight="bold" />
             {t("links.exportCSV")}
           </button>
           <CopyButton
             textToCopy={buildAllMessages}
-            className="p-2 bg-teal-600 text-white rounded hover:bg-teal-700 flex flex-none items-center gap-2"
+            className={`${actionButtonClass} bg-teal-600 text-white hover:bg-teal-700`}
           >
             {t("links.copyAll")}
           </CopyButton>
           <button
             onClick={() => window.print()}
-            className="p-2 bg-gray-600 text-white rounded hover:bg-gray-700 flex flex-none items-center gap-2"
+            className={`${actionButtonClass} bg-gray-600 text-white hover:bg-gray-700`}
           >
             <Printer size={20} weight="bold" />
             {t("links.printSlips")}
@@ -180,45 +181,49 @@ export function SecretSantaLinks({
             const isSent = !!sentTracking[giverId];
 
             return (
-              <div key={giverId} className="flex flex-wrap items-center gap-2 p-2 bg-white rounded border">
-                <button
-                  onClick={() => toggleSent(giverId)}
-                  title={t("links.markSent")}
-                  className={`flex-shrink-0 ${isSent ? 'text-green-500' : 'text-gray-300 hover:text-gray-400'}`}
-                >
-                  {isSent ? <CheckCircle size={22} weight="fill" /> : <Circle size={22} />}
-                </button>
-
-                <span className="font-medium flex-1 min-w-[100px]">{giverName}</span>
-
-                <CopyButton
-                  textToCopy={() => generateAssignmentLink(assignments.encryptionKey, giverName, receiverData, instructions, eventMetadata)}
-                  className="p-2 bg-blue-500 text-white rounded hover:bg-blue-600 flex items-center justify-center gap-2 text-sm"
-                >
-                  {t("links.copySecretLink")}
-                </CopyButton>
-
-                {whatsappLink && (
-                  <a
-                    href={whatsappLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
+              <div key={giverId} className="space-y-2 p-2 bg-white rounded border">
+                <div className="flex items-center gap-2">
+                  <button
                     onClick={() => toggleSent(giverId)}
-                    className="p-2 bg-green-700 text-white rounded hover:bg-green-800 flex items-center justify-center gap-2 text-sm"
+                    title={t("links.markSent")}
+                    className={`flex-shrink-0 ${isSent ? 'text-green-500' : 'text-gray-300 hover:text-gray-400'}`}
                   >
-                    <WhatsappLogo size={18} weight="fill" />
-                    {t("links.sendWhatsApp")}
-                  </a>
-                )}
+                    {isSent ? <CheckCircle size={22} weight="fill" /> : <Circle size={22} />}
+                  </button>
 
-                <button
-                  onClick={() => setQrModalGiverId(giverId)}
-                  disabled={!link}
-                  className="p-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 flex items-center justify-center gap-2 text-sm disabled:opacity-50"
-                >
-                  <QrCode size={18} weight="bold" />
-                  {t("links.showQr")}
-                </button>
+                  <span className="min-w-0 break-words font-medium">{giverName}</span>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  <CopyButton
+                    textToCopy={() => generateAssignmentLink(assignments.encryptionKey, giverName, receiverData, instructions, eventMetadata)}
+                    className={`${actionButtonClass} bg-blue-500 text-white hover:bg-blue-600`}
+                  >
+                    {t("links.copySecretLink")}
+                  </CopyButton>
+
+                  {whatsappLink && (
+                    <a
+                      href={whatsappLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => toggleSent(giverId)}
+                      className={`${actionButtonClass} bg-green-700 text-white hover:bg-green-800`}
+                    >
+                      <WhatsappLogo size={18} weight="fill" />
+                      {t("links.sendWhatsApp")}
+                    </a>
+                  )}
+
+                  <button
+                    onClick={() => setQrModalGiverId(giverId)}
+                    disabled={!link}
+                    className={`${actionButtonClass} bg-gray-200 text-gray-700 hover:bg-gray-300 disabled:opacity-50`}
+                  >
+                    <QrCode size={18} weight="bold" />
+                    {t("links.showQr")}
+                  </button>
+                </div>
               </div>
             );
           })}

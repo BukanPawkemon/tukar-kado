@@ -335,11 +335,15 @@ export function Home() {
                   {t('home.title')}
                 </h1>
                 <div className="space-y-4 text-gray-600">
-                  {t('home.explanation', { returnObjects: true }).map(
-                    (line: string, i: number) => (
-                      <p key={i} dangerouslySetInnerHTML={{ __html: line }} />
-                    ),
-                  )}
+                  <p>{t('home.intro')}</p>
+                  <ol className="list-decimal space-y-2 pl-5">
+                    {t('home.steps', { returnObjects: true }).map(
+                      (step: string, i: number) => (
+                        <li key={i} dangerouslySetInnerHTML={{ __html: step }} />
+                      ),
+                    )}
+                  </ol>
+                  <p>{t('home.privacy')}</p>
                 </div>
               </div>
             </PostCard>

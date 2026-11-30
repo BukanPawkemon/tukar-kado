@@ -1,19 +1,19 @@
-## Apakah saya perlu bikin akun atau daftar dulu?
+## Perlu bikin akun dulu?
 
-Tidak. Tidak ada pendaftaran, tidak ada login, tidak ada akun sama sekali. Tinggal buka halamannya dan langsung tambahkan peserta.
+Kamu bisa langsung tambah peserta dan undi nama tanpa daftar atau login.
 
-## Apakah email peserta dikumpulkan?
+## Perlu alamat email peserta?
 
-Tidak ada email yang dikumpulkan atau dibutuhkan sama sekali. Link dibagikan langsung oleh kamu, lewat cara apa pun yang kamu mau: WhatsApp, chat, atau langsung ke orangnya.
+Kamu bisa membagikan link lewat WhatsApp, chat, atau langsung ke orangnya tanpa memasukkan alamat email.
 
-## Daftar peserta disimpan di mana?
+## Di mana daftar pesertanya disimpan?
 
-Hanya di browser kamu sendiri, di perangkat kamu sendiri. Tidak pernah dikirim ke server: memang tidak ada servernya. Kalau data browser terhapus, gunakan fitur Ekspor Acara terlebih dahulu untuk menyimpan cadangan.
+Daftar peserta tersimpan di browser yang kamu pakai. Kalau ingin menyimpan salinan, buka **Pengaturan (opsional)**, lalu pilih **Simpan File Acara**. Pakai **Buka File Acara** untuk membuka kembali daftar peserta dan hasil undian dari file itu.
 
-## Bisakah orang lain tahu saya kebagian memberi hadiah ke siapa?
+## Siapa yang bisa lihat hasil undianku?
 
-Tidak bisa. Hasil pasangan tiap peserta dienkripsi masing-masing dan hanya bisa dibaca lewat link rahasia milik orang itu sendiri. Bahkan pengatur acara pun tidak bisa tahu siapa dapat siapa hanya dengan melihat daftar link.
+Siapa pun yang membuka link pribadimu bisa melihat siapa yang perlu kamu beri kado. Simpan link itu untuk kamu sendiri, ya. Panitia bisa membagikan link sesuai nama yang tertera tanpa membuka hasilnya.
 
-## Apakah benar-benar gratis?
+## Tukar Kado gratis?
 
-Ya, sepenuhnya gratis, tanpa batasan jumlah peserta atau jumlah acara.
+Ya, kamu bisa bikin acara dan undi nama secara gratis.

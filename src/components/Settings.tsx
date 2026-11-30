@@ -2,8 +2,6 @@ import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DownloadSimple, UploadSimple } from '@phosphor-icons/react'
 import { EventMetadata } from '../types'
-import { formatBudget } from '../utils/currency'
-import { BUDGET_PRESETS } from '../config/site'
 
 interface SettingsProps {
   instructions: string
@@ -22,7 +20,7 @@ export function Settings({
   onExportEvent,
   onImportEvent,
 }: SettingsProps) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const importInputRef = useRef<HTMLInputElement>(null)
 
   const updateField = <K extends keyof EventMetadata>(
@@ -40,6 +38,7 @@ export function Settings({
 
   return (
     <div className="space-y-4">
+      <p className="text-sm text-gray-600">{t('settings.optionalHelp')}</p>
       <div className="p-4 bg-gray-50 rounded-lg space-y-4">
         <div>
           <label
@@ -130,28 +129,6 @@ export function Settings({
               aria-label={t('settings.budgetMaxPlaceholder')}
               className="w-full p-2 border rounded"
             />
-          </div>
-
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {BUDGET_PRESETS[i18n.language === 'id' ? 'IDR' : 'USD'].map(
-              (preset) => (
-                <button
-                  key={`${preset.min}-${preset.max}`}
-                  type="button"
-                  onClick={() =>
-                    onChangeEventMetadata({
-                      ...eventMetadata,
-                      budgetMin: preset.min,
-                      budgetMax: preset.max,
-                    })
-                  }
-                  className="px-2 py-1 text-xs bg-white border border-gray-300 rounded-full text-gray-600 hover:bg-gray-100"
-                >
-                  {formatBudget(preset.min, i18n.language)}–
-                  {formatBudget(preset.max, i18n.language)}
-                </button>
-              ),
-            )}
           </div>
         </div>
       </div>

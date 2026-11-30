@@ -35,7 +35,7 @@ const FIELD_ALIASES: Record<ParticipantField, string[]> = {
   hint: ["gift hint", "hint", "petunjuk kado", "petunjuk hadiah"],
   notes: ["notes", "catatan"],
   wishlistUrl: ["wishlist url", "wishlist", "link wishlist", "url wishlist"],
-  groupId: ["group", "grup"],
+  groupId: ["avoid same group", "hindari sesama grup", "group", "grup"],
 };
 
 // Unicode combining diacritical marks (U+0300-U+036F) — stripping these

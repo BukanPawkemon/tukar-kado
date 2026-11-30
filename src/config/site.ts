@@ -1,5 +1,5 @@
 // Single source for site-wide, non-secret configuration. The goal is that
-// changing a domain, a social link, or a budget preset means editing this
+// changing a domain or a social link means editing this
 // file, not hunting through components (guide/FAQ copy is markdown under
 // src/content/ instead, since that's edited far more often).
 //
@@ -13,30 +13,6 @@ export const REPO_URL = "https://github.com/BukanPawkemon/tukar-kado";
 export const ISSUES_URL = `${REPO_URL}/issues`;
 export const UPSTREAM_REPO_URL = "https://github.com/arcanis/secretsanta";
 export const SUPPORT_URL = "https://trakteer.id/BukanPawkemon";
-
-export interface BudgetPreset {
-  min: number;
-  max: number;
-}
-
-// Quick-select budget ranges offered in Settings alongside the free-entry
-// min/max fields. Currency-specific (not just re-formatted from one list)
-// since a number that reads as a sensible gift budget in Rupiah doesn't in
-// Dollars, and Settings already switches currency by locale (formatBudget).
-export const BUDGET_PRESETS: Record<"IDR" | "USD", BudgetPreset[]> = {
-  IDR: [
-    { min: 25_000, max: 50_000 },
-    { min: 50_000, max: 100_000 },
-    { min: 100_000, max: 200_000 },
-    { min: 200_000, max: 500_000 },
-  ],
-  USD: [
-    { min: 5, max: 10 },
-    { min: 10, max: 20 },
-    { min: 20, max: 50 },
-    { min: 50, max: 100 },
-  ],
-};
 
 // Cloudflare Web Analytics site token (Phase 11) — cookieless, no personal
 // data processed, so no consent banner is needed for it. Not a secret (like
