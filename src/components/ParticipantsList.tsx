@@ -3,6 +3,7 @@ import { ArrowsClockwise, FileXls, Sparkle, Trash, UploadSimple } from "@phospho
 import { Participant } from '../types'
 import { useTranslation } from 'react-i18next'
 import { ParticipantRow } from './ParticipantRow'
+import { ParticipantHelp } from './ParticipantHelp'
 import { ImportWizard } from './ImportWizard'
 import { produce } from 'immer'
 import englishTemplateUrl from '../../static/secret-santa-template.xlsx?url'
@@ -116,13 +117,13 @@ export function ParticipantsList({
 
       {/* Spreadsheet import */}
       <div className="space-y-2">
-        <label className="flex items-center justify-center gap-2 w-full px-3 py-2 bg-indigo-600 text-white rounded cursor-pointer hover:bg-indigo-700">
+        <label className="flex items-center justify-center gap-2 w-full px-3 py-2 bg-indigo-600 text-white rounded cursor-pointer hover:bg-indigo-700 focus-within:ring-2 focus-within:ring-indigo-600 focus-within:ring-offset-2">
           <UploadSimple size={20} />
           {t('participants.uploadSpreadsheet')}
           <input
             type="file"
             accept=".csv,.xlsx"
-            className="hidden"
+            className="sr-only"
             onChange={handleFileSelected}
           />
         </label>
@@ -135,11 +136,12 @@ export function ParticipantsList({
           <FileXls size={16} />
           {t('participants.downloadXlsxTemplate')}
         </a>
-        <details className="rounded border border-gray-200 px-3 py-2 text-sm text-gray-700">
-          <summary className="cursor-pointer">{t('import.templateHelpTitle')}</summary>
-          <p className="mt-2">{t('import.templateRequired')}</p>
-          <p className="mt-2">{t('import.templateGroup')}</p>
-        </details>
+        <ParticipantHelp label={t('import.templateHelpTitle')} title={t('import.templateHelpTitle')}>
+          <div className="space-y-2 text-sm text-gray-700">
+            <p>{t('import.templateRequired')}</p>
+            <p>{t('import.templateGroup')}</p>
+          </div>
+        </ParticipantHelp>
       </div>
 
       {importFile && (

@@ -1,8 +1,9 @@
 import { Participant } from '../types';
 import { useState } from 'react';
 import { parseParticipantsText, ParseError, formatParticipantText } from '../utils/parseParticipants';
-import { ArrowsClockwise, Info, X } from '@phosphor-icons/react';
+import { ArrowsClockwise } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
+import { ParticipantHelp } from './ParticipantHelp';
 
 interface ParticipantsTextViewProps {
   participants: Record<string, Participant>;
@@ -15,7 +16,6 @@ export function ParticipantsTextView({ participants, onChangeParticipants, onGen
 
   const [text, setText] = useState(() => formatParticipantText(participants));
   const [error, setError] = useState<ParseError | null>(null);
-  const [isFormatHelpOpen, setIsFormatHelpOpen] = useState(false);
 
   const handleChange = (newText: string) => {
     setText(newText);
@@ -31,14 +31,17 @@ export function ParticipantsTextView({ participants, onChangeParticipants, onGen
 
   return (
     <div className="relative space-y-2">
-      <button
-        type="button"
-        onClick={() => setIsFormatHelpOpen(true)}
-        className="flex items-center gap-1.5 text-xs text-blue-600 hover:text-blue-800 hover:underline"
+      <ParticipantHelp
+        label={t('participants.textFormatHelp')}
+        title={t('participants.textFormatModalTitle')}
       >
-        <Info size={14} weight="bold" />
-        {t('participants.textFormatHelp')}
-      </button>
+        <ul className="list-disc space-y-2 pl-4 text-sm text-gray-700">
+          {t('participants.textFormatRules', { returnObjects: true }).map((rule, i) => (
+            <li key={i} dangerouslySetInnerHTML={{ __html: rule }} />
+          ))}
+        </ul>
+        <p className="mt-4 border-t pt-4 text-sm text-gray-600" dangerouslySetInnerHTML={{ __html: t('participants.textFormatExample') }} />
+      </ParticipantHelp>
 
       <textarea
         className={`block w-full h-48 p-2 font-mono text-sm border rounded text-nowrap ${
@@ -65,38 +68,6 @@ export function ParticipantsTextView({ participants, onChangeParticipants, onGen
         {t('participants.generatePairs')}
       </button>
 
-      {isFormatHelpOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg p-6 max-w-md w-full max-h-full overflow-y-auto">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold">{t('participants.textFormatModalTitle')}</h2>
-              <button
-                onClick={() => setIsFormatHelpOpen(false)}
-                className="p-1 text-gray-400 hover:text-gray-700"
-                aria-label={t('links.close')}
-              >
-                <X size={20} weight="bold" />
-              </button>
-            </div>
-
-            <ul className="space-y-2 text-sm text-gray-700 list-disc pl-4">
-              {(t('participants.textFormatRules', { returnObjects: true }) as string[]).map((rule, i) => (
-                <li key={i} dangerouslySetInnerHTML={{ __html: rule }} />
-              ))}
-            </ul>
-
-            <p className="mt-4 pt-4 border-t text-sm text-gray-600" dangerouslySetInnerHTML={{ __html: t('participants.textFormatExample') }} />
-
-            <button
-              type="button"
-              onClick={() => setIsFormatHelpOpen(false)}
-              className="mt-6 w-full px-4 py-2 bg-green-700 text-white rounded hover:bg-green-800"
-            >
-              {t('links.close')}
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

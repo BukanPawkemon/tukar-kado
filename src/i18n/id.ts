@@ -80,8 +80,8 @@ export const id = {
       'Hapus {{name}}? Hasil undian juga akan terhapus. Kamu perlu undi ulang.',
     rulesCount_one: '{{count}} aturan',
     rulesCount_other: '{{count}} aturan',
-    formView: 'Satu per Satu',
-    textView: 'Sekaligus',
+    formView: 'Form',
+    textView: 'Teks',
     formViewHelp:
       'Tambah peserta satu per satu. Klik ikon roda gigi untuk isi bocoran kado, alamat, atau aturan undian.',
     textViewHelp:
